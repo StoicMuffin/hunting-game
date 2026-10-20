@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bbstey80q20qy"]
+
+[ext_resource type="Script" uid="uid://cudi2iqqkuqkc" path="res://GameMain/Scripts/hunting_game.gd" id="1_dar10"]
+
+[node name="HuntingGame" type="Node2D" unique_id=2046019456]
+script = ExtResource("1_dar10")
+
+[node name="Label" type="Label" parent="." unique_id=749382898]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Gameplay"
+
+[node name="TestBackButton" type="Button" parent="." unique_id=1631040826]
+offset_top = 24.0
+offset_right = 50.0
+offset_bottom = 55.0
+text = "BACK"
+
+[connection signal="pressed" from="TestBackButton" to="." method="_on_test_back_button_pressed"]

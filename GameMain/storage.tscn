@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dqi7f8tdssnp6"]
+
+[ext_resource type="Script" uid="uid://o7f518brgp5q" path="res://GameMain/Scripts/storage.gd" id="1_qng6b"]
+
+[node name="Storage" type="Control" unique_id=1209606529]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qng6b")
+
+[node name="Label" type="Label" parent="." unique_id=2021551647]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Storage"
+
+[node name="TestBackButton" type="Button" parent="." unique_id=899555772]
+layout_mode = 0
+offset_top = 23.0
+offset_right = 50.0
+offset_bottom = 54.0
+text = "BACK"
+
+[connection signal="pressed" from="TestBackButton" to="." method="_on_test_back_button_pressed"]

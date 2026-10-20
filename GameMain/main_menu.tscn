@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://sh37l5b4t6h1"]
+
+[ext_resource type="Script" uid="uid://bbbs8q3k61737" path="res://GameMain/Scripts/main_menu.gd" id="1_dgfld"]
+
+[node name="MainMenu" type="Control" unique_id=545866045]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_dgfld")
+
+[node name="Background" type="ColorRect" parent="." unique_id=303703363]
+layout_mode = 0
+offset_left = -23.0
+offset_top = -11.0
+offset_right = 1176.0
+offset_bottom = 659.0
+color = Color(0.079813264, 0.25958186, 0.08924628, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=458355649]
+layout_mode = 0
+offset_left = 506.0
+offset_top = 96.0
+offset_right = 639.0
+offset_bottom = 139.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1923946827]
+layout_mode = 2
+
+[node name="EnterForestButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1304121459]
+layout_mode = 2
+text = "Enter the Forest"
+
+[node name="CenterContainer2" type="CenterContainer" parent="." unique_id=154394895]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 240.0
+offset_right = 233.0
+offset_bottom = 278.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer2" unique_id=920566532]
+layout_mode = 2
+
+[node name="EnterItemShopButton" type="Button" parent="CenterContainer2/VBoxContainer" unique_id=152079812]
+layout_mode = 2
+text = "Item Shop
+"
+
+[node name="CenterContainer3" type="CenterContainer" parent="." unique_id=593716817]
+layout_mode = 0
+offset_left = 828.0
+offset_top = 237.0
+offset_right = 896.0
+offset_bottom = 277.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer3" unique_id=1968036269]
+layout_mode = 2
+
+[node name="EnterStorageButton" type="Button" parent="CenterContainer3/VBoxContainer" unique_id=1194487721]
+layout_mode = 2
+text = "Storage"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/EnterForestButton" to="." method="_on_enter_forest_button_pressed"]
+[connection signal="pressed" from="CenterContainer2/VBoxContainer/EnterItemShopButton" to="." method="_on_enter_item_shop_button_pressed"]
+[connection signal="pressed" from="CenterContainer3/VBoxContainer/EnterStorageButton" to="." method="_on_enter_storage_button_pressed"]
