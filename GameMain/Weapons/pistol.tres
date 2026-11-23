@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://h2tlkia6ibrn"]
+
+[ext_resource type="Script" uid="uid://ceak6li0iudy5" path="res://GameMain/Weapons/weapon_data.gd" id="1_wbk6b"]
+
+[resource]
+script = ExtResource("1_wbk6b")
+id = "pistol"
+display_name = "Pistol"
+damage = 25
+fire_rate = 3.0
+projectile_speed = 1000.0
+magazine_size = 12
+reload_time = 1.2
+metadata/_custom_type_script = "uid://ceak6li0iudy5"

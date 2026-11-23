@@ -4,6 +4,7 @@ var Main_Menu := "res://GameMain/main_menu.tscn"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	GameState.start_round()
 	pass # Replace with function body.
 
 

@@ -1,9 +1,33 @@
 [gd_scene format=3 uid="uid://bbstey80q20qy"]
 
 [ext_resource type="Script" uid="uid://cudi2iqqkuqkc" path="res://GameMain/Scripts/hunting_game.gd" id="1_dar10"]
+[ext_resource type="PackedScene" uid="uid://xgv6c1br4r68" path="res://player.tscn" id="2_3pwls"]
+[ext_resource type="PackedScene" uid="uid://b8oxmwsdj1j6m" path="res://GameMain/obstacle.tscn" id="3_wth6s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dar10"]
+size = Vector2(3006, 104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3pwls"]
+size = Vector2(3006.75, 141.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wth6s"]
+size = Vector2(145.5, 3012.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x2613"]
+size = Vector2(153.5, 2983.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3e6o5"]
+radius = 24.083189
 
 [node name="HuntingGame" type="Node2D" unique_id=2046019456]
 script = ExtResource("1_dar10")
+
+[node name="Ground" type="ColorRect" parent="." unique_id=1731939963]
+offset_left = -1500.0
+offset_top = -1500.0
+offset_right = 1500.0
+offset_bottom = 1500.0
+color = Color(0.13415745, 0.09708532, 0.036746576, 1)
 
 [node name="Label" type="Label" parent="." unique_id=749382898]
 offset_right = 40.0
@@ -15,5 +39,55 @@ offset_top = 24.0
 offset_right = 50.0
 offset_bottom = 55.0
 text = "BACK"
+
+[node name="Walls" type="Node2D" parent="." unique_id=266623733]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=1903156594]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=211553759]
+position = Vector2(1, -1447)
+shape = SubResource("RectangleShape2D_dar10")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=319158433]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=1303215928]
+position = Vector2(3.625, 1431.25)
+shape = SubResource("RectangleShape2D_3pwls")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1964384821]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=1138027972]
+position = Vector2(-1426.75, 1.75)
+shape = SubResource("RectangleShape2D_wth6s")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1300319435]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=1325379226]
+position = Vector2(1423.25, -3.75)
+shape = SubResource("RectangleShape2D_x2613")
+
+[node name="Player" parent="." unique_id=204433494 instance=ExtResource("2_3pwls")]
+position = Vector2(60, 64)
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1267158237]
+
+[node name="Rock" type="StaticBody2D" parent="Obstacles" unique_id=769483316]
+position = Vector2(300, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/Rock" unique_id=2084504426]
+shape = SubResource("CircleShape2D_3e6o5")
+
+[node name="ColorRect" type="ColorRect" parent="Obstacles/Rock" unique_id=934892278]
+offset_left = -20.0
+offset_top = -21.0
+offset_right = 20.0
+offset_bottom = 19.0
+color = Color(0.4351923, 0.43519226, 0.43519226, 1)
+
+[node name="Rock2" parent="Obstacles" unique_id=515733560 instance=ExtResource("3_wth6s")]
+position = Vector2(-318, 272)
+
+[node name="Rock3" parent="Obstacles" unique_id=2063428576 instance=ExtResource("3_wth6s")]
+position = Vector2(-207, -167)
 
 [connection signal="pressed" from="TestBackButton" to="." method="_on_test_back_button_pressed"]
