@@ -4,25 +4,33 @@
 
 [node name="MainMenu" type="Control" unique_id=545866045]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_dgfld")
 
 [node name="Background" type="ColorRect" parent="." unique_id=303703363]
-layout_mode = 0
-offset_left = -23.0
-offset_top = -11.0
-offset_right = 1176.0
-offset_bottom = 659.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.079813264, 0.25958186, 0.08924628, 1)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=458355649]
-layout_mode = 0
-offset_left = 506.0
-offset_top = 96.0
-offset_right = 639.0
-offset_bottom = 139.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.497
+anchor_top = 0.18100001
+anchor_right = 0.497
+anchor_bottom = 0.18100001
+offset_left = -66.54401
+offset_top = -21.28801
+offset_right = 66.45599
+offset_bottom = 21.71199
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1923946827]
 layout_mode = 2
@@ -32,11 +40,16 @@ layout_mode = 2
 text = "Enter the Forest"
 
 [node name="CenterContainer2" type="CenterContainer" parent="." unique_id=154394895]
-layout_mode = 0
-offset_left = 142.0
-offset_top = 240.0
-offset_right = 233.0
-offset_bottom = 278.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.163
+anchor_top = 0.4
+anchor_right = 0.163
+anchor_bottom = 0.4
+offset_left = -45.776
+offset_top = -19.200012
+offset_right = 45.224
+offset_bottom = 18.799988
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer2" unique_id=920566532]
 layout_mode = 2
@@ -47,11 +60,16 @@ text = "Item Shop
 "
 
 [node name="CenterContainer3" type="CenterContainer" parent="." unique_id=593716817]
-layout_mode = 0
-offset_left = 828.0
-offset_top = 237.0
-offset_right = 896.0
-offset_bottom = 277.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.748
+anchor_top = 0.397
+anchor_right = 0.748
+anchor_bottom = 0.397
+offset_left = -33.696045
+offset_top = -20.256012
+offset_right = 34.303955
+offset_bottom = 19.743988
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer3" unique_id=1968036269]
 layout_mode = 2

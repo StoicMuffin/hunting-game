@@ -23,6 +23,7 @@ var mags: Dictionary = {}
 func _ready() -> void:
 	# Start the game with weapon equipped in GameState (pistol currently)
 	equip(GameState.equipped_weapon)
+	add_to_group("player")
 
 # Runs when the player exits hunting_game.tscn
 func _exit_tree() -> void:

@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://bbstey80q20qy"]
 
 [ext_resource type="Script" uid="uid://cudi2iqqkuqkc" path="res://GameMain/Scripts/hunting_game.gd" id="1_dar10"]
+[ext_resource type="PackedScene" uid="uid://b6r3q4l56nyfp" path="res://GameMain/Animals/animal.tscn" id="2_0eknk"]
 [ext_resource type="PackedScene" uid="uid://xgv6c1br4r68" path="res://player.tscn" id="2_3pwls"]
+[ext_resource type="PackedScene" uid="uid://ddjwh3itirnxh" path="res://GameMain/HUD/hud.tscn" id="2_fuofx"]
+[ext_resource type="Resource" uid="uid://d0bfdjdv0whsj" path="res://GameMain/Animals/bunny.tres" id="3_0eknk"]
+[ext_resource type="Script" uid="uid://ca61crpq4lpfm" path="res://GameMain/Animals/animal.gd" id="3_ekylg"]
+[ext_resource type="Script" uid="uid://bjfg7vjgt88fw" path="res://GameMain/HUD/hud.gd" id="3_evr3q"]
+[ext_resource type="PackedScene" uid="uid://ddxnpjjxloepy" path="res://end_screen.tscn" id="3_jevut"]
 [ext_resource type="PackedScene" uid="uid://b8oxmwsdj1j6m" path="res://GameMain/obstacle.tscn" id="3_wth6s"]
+[ext_resource type="PackedScene" uid="uid://v1h5eeqyu1oa" path="res://extraction_point.tscn" id="9_evr3q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dar10"]
 size = Vector2(3006, 104)
@@ -22,23 +29,17 @@ radius = 24.083189
 [node name="HuntingGame" type="Node2D" unique_id=2046019456]
 script = ExtResource("1_dar10")
 
+[node name="HUD" parent="." unique_id=170512677 instance=ExtResource("2_fuofx")]
+script = ExtResource("3_evr3q")
+
+[node name="EndScreen" parent="." unique_id=941019162 instance=ExtResource("3_jevut")]
+
 [node name="Ground" type="ColorRect" parent="." unique_id=1731939963]
 offset_left = -1500.0
 offset_top = -1500.0
 offset_right = 1500.0
 offset_bottom = 1500.0
 color = Color(0.13415745, 0.09708532, 0.036746576, 1)
-
-[node name="Label" type="Label" parent="." unique_id=749382898]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Gameplay"
-
-[node name="TestBackButton" type="Button" parent="." unique_id=1631040826]
-offset_top = 24.0
-offset_right = 50.0
-offset_bottom = 55.0
-text = "BACK"
 
 [node name="Walls" type="Node2D" parent="." unique_id=266623733]
 
@@ -66,8 +67,18 @@ shape = SubResource("RectangleShape2D_wth6s")
 position = Vector2(1423.25, -3.75)
 shape = SubResource("RectangleShape2D_x2613")
 
+[node name="Animals" type="Node2D" parent="." unique_id=1953278926]
+
+[node name="Animal" parent="Animals" unique_id=791639565 instance=ExtResource("2_0eknk")]
+position = Vector2(332, -63)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
 [node name="Player" parent="." unique_id=204433494 instance=ExtResource("2_3pwls")]
 position = Vector2(60, 64)
+
+[node name="ExtractionPoint" parent="." unique_id=2102717048 instance=ExtResource("9_evr3q")]
+position = Vector2(13, 528)
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1267158237]
 
@@ -89,5 +100,3 @@ position = Vector2(-318, 272)
 
 [node name="Rock3" parent="Obstacles" unique_id=2063428576 instance=ExtResource("3_wth6s")]
 position = Vector2(-207, -167)
-
-[connection signal="pressed" from="TestBackButton" to="." method="_on_test_back_button_pressed"]

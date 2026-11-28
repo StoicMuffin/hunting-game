@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b6r3q4l56nyfp"]
+
+[ext_resource type="Texture2D" uid="uid://csc2ghna6pxof" path="res://icon.svg" id="1_5s0nl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5sape"]
+radius = 21.023796
+
+[node name="Animal" type="CharacterBody2D" unique_id=791639565]
+collision_layer = 4
+motion_mode = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1186928226]
+scale = Vector2(0.325, 0.3)
+texture = ExtResource("1_5s0nl")
+region_rect = Rect2(24.485863, 11.173143, 13.693214, 13.166559)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=42602634]
+shape = SubResource("CircleShape2D_5sape")

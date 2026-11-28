@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://ddxnpjjxloepy"]
+
+[ext_resource type="Script" uid="uid://gy8u825wmq5i" path="res://end_screen.gd" id="1_my301"]
+
+[node name="EndScreen" type="CanvasLayer" unique_id=941019162]
+process_mode = 3
+layer = 10
+script = ExtResource("1_my301")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1169120155]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8156863)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=51395792]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=462465080]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=269121716]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1076268750]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="KillsLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1019118237]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2042711901]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="EarningsLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=187802698]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=658400995]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.09803922, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="ReturnButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1682952031]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Return to Menu"

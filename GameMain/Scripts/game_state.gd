@@ -1,5 +1,6 @@
 extends Node
 
+# Persistent data that is kept between hunts
 var money: int = 0
 var high_score: int = 0
 
@@ -18,11 +19,15 @@ var weapon_database: Dictionary = {
 	"sniper": preload("res://GameMain/Weapons/sniper.tres")
 }
 
+# Data that is tracked each round
 var current_score: int = 0
+var kills: int = 0
+var loadout_lost: bool = false
 
 signal money_changed(new_amount: int)
 signal weapon_equipped(weapon_id: String)
 signal item_purchased(item_id: String)
+signal score_changed(new_score: int)
 
 
 ################################# FUNCTIONS RELATED TO MONEY
@@ -59,14 +64,48 @@ func equip_weapon(weapon_id: String) -> bool:
 ################################# Score / Round Functions
 func start_round() -> void:
 	current_score = 0
+	kills = 0
+	loadout_lost = false
+	score_changed.emit(current_score)
 	
 func add_score(points: int) -> void:
 	current_score = current_score + points
+	score_changed.emit(current_score)
 	
-func end_round() -> void:
-	if current_score > high_score:
-		high_score = current_score
-	add_money(current_score)
+func register_kill(points: int) -> void:
+	kills += 1
+	add_score(points)
+	
+func end_round(extracted: bool, time_taken: float) -> Dictionary:
+	var earnings := 0
+	var new_high_score := false
+	
+	if extracted:
+		# Only successful extraction pays out and counts for a higher score
+		earnings = current_score
+		add_money(earnings)
+		if current_score > high_score:
+			high_score = current_score
+			new_high_score = true
+	else:
+		lost_loadout()
+		
+	return {
+		"extracted": extracted,
+		"time": time_taken,
+		"kills": kills,
+		"score": current_score,
+		"earnings": earnings,
+		"high_score": high_score,
+		"new_high_score": new_high_score,
+	}
+	
+func lost_loadout() -> void:
+	loadout_lost = true
+	print("Timer ran out: loadout lost!") #DEBUG PURPOSE
+	# TODO (Loadout/Storage): 
+	# * Delete the items that the player brought on this hunt
+	# * On successful extraction, they keep everything
 	
 func get_weapon(weapon_id: String) -> WeaponData:
 	return weapon_database.get(weapon_id)

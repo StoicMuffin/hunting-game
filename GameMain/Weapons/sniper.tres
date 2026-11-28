@@ -6,7 +6,7 @@
 script = ExtResource("1_x1ko7")
 id = "sniper"
 display_name = "Sniper"
-damage = 25
+damage = 80
 fire_rate = 0.8
 projectile_speed = 2000.0
 max_range = 1800.0

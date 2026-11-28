@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://v1h5eeqyu1oa"]
+
+[ext_resource type="Script" uid="uid://5nnxi84nfny5" path="res://extraction_point.gd" id="1_sbe3x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sbe3x"]
+size = Vector2(418.5, 281.5)
+
+[node name="ExtractionPoint" type="Area2D" unique_id=2102717048]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_sbe3x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=437562510]
+position = Vector2(-2, 1)
+shape = SubResource("RectangleShape2D_sbe3x")
+debug_color = Color(0.5918812, 0.5397306, 0.26211193, 0.41960785)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1445507300]
+offset_left = -211.0
+offset_top = -139.0
+offset_right = 207.0
+offset_bottom = 142.0
+color = Color(0.29411766, 1, 0.26666668, 0.46666667)
+
+[node name="Label" type="Label" parent="." unique_id=1287225483]
+offset_left = -35.0
+offset_top = -133.0
+offset_right = 33.0
+offset_bottom = -110.0
+text = "EXTRACT"
