@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6r3q4l56nyfp"]
 
-[ext_resource type="Texture2D" uid="uid://csc2ghna6pxof" path="res://icon.svg" id="1_5s0nl"]
+[ext_resource type="Texture2D" uid="uid://csc2ghna6pxof" path="res://GameMain/imgs/icon.svg" id="1_5s0nl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5sape"]
 radius = 21.023796

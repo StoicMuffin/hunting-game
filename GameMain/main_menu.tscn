@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://sh37l5b4t6h1"]
 
 [ext_resource type="Script" uid="uid://bbbs8q3k61737" path="res://GameMain/Scripts/main_menu.gd" id="1_dgfld"]
+[ext_resource type="Texture2D" uid="uid://dmoehveosmsah" path="res://GameMain/imgs/storage.svg" id="2_qtpva"]
+[ext_resource type="Texture2D" uid="uid://dj8vau7w5bfyc" path="res://GameMain/imgs/main_menu_background.svg" id="2_swejp"]
 
 [node name="MainMenu" type="Control" unique_id=545866045]
 layout_mode = 3
@@ -18,7 +20,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.079813264, 0.25958186, 0.08924628, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1093023242]
+position = Vector2(569, 311)
+texture = ExtResource("2_swejp")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=458355649]
 layout_mode = 1
@@ -35,8 +40,13 @@ offset_bottom = 21.71199
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1923946827]
 layout_mode = 2
 
-[node name="EnterForestButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1304121459]
-layout_mode = 2
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/VBoxContainer" unique_id=1966542844]
+
+[node name="EnterForestButton" type="Button" parent="CenterContainer/VBoxContainer/Sprite2D" unique_id=1304121459]
+offset_left = -47.0
+offset_top = 476.0
+offset_right = 102.0
+offset_bottom = 541.0
 text = "Enter the Forest"
 
 [node name="CenterContainer2" type="CenterContainer" parent="." unique_id=154394895]
@@ -54,10 +64,15 @@ offset_bottom = 18.799988
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer2" unique_id=920566532]
 layout_mode = 2
 
-[node name="EnterItemShopButton" type="Button" parent="CenterContainer2/VBoxContainer" unique_id=152079812]
-layout_mode = 2
-text = "Item Shop
-"
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer2/VBoxContainer" unique_id=625582329]
+position = Vector2(-2, -3)
+
+[node name="EnterItemShopButton" type="Button" parent="CenterContainer2/VBoxContainer/Sprite2D" unique_id=152079812]
+offset_left = -12.0
+offset_top = 315.0
+offset_right = 107.0
+offset_bottom = 398.0
+text = "Shop"
 
 [node name="CenterContainer3" type="CenterContainer" parent="." unique_id=593716817]
 layout_mode = 1
@@ -74,10 +89,18 @@ offset_bottom = 19.743988
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer3" unique_id=1968036269]
 layout_mode = 2
 
-[node name="EnterStorageButton" type="Button" parent="CenterContainer3/VBoxContainer" unique_id=1194487721]
-layout_mode = 2
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer3/VBoxContainer" unique_id=446225306]
+position = Vector2(79, 263.99997)
+scale = Vector2(1.828125, 2.15625)
+texture = ExtResource("2_qtpva")
+
+[node name="EnterStorageButton" type="Button" parent="CenterContainer3/VBoxContainer/Sprite2D" unique_id=1194487721]
+offset_left = -33.367504
+offset_top = 32.000015
+offset_right = 34.632496
+offset_bottom = 63.000015
 text = "Storage"
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/EnterForestButton" to="." method="_on_enter_forest_button_pressed"]
-[connection signal="pressed" from="CenterContainer2/VBoxContainer/EnterItemShopButton" to="." method="_on_enter_item_shop_button_pressed"]
-[connection signal="pressed" from="CenterContainer3/VBoxContainer/EnterStorageButton" to="." method="_on_enter_storage_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Sprite2D/EnterForestButton" to="." method="_on_enter_forest_button_pressed"]
+[connection signal="pressed" from="CenterContainer2/VBoxContainer/Sprite2D/EnterItemShopButton" to="." method="_on_enter_item_shop_button_pressed"]
+[connection signal="pressed" from="CenterContainer3/VBoxContainer/Sprite2D/EnterStorageButton" to="." method="_on_enter_storage_button_pressed"]

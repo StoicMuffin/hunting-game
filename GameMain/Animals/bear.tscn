@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bx7s2upm1807l"]
+
+[ext_resource type="Script" uid="uid://b2nm567j765c5" path="res://GameMain/Animals/bear.gd" id="1_w6tue"]
+[ext_resource type="Script" uid="uid://ftrt5q3rhxmn" path="res://GameMain/Animals/animal_data.gd" id="2_yok8t"]
+[ext_resource type="Texture2D" uid="uid://csc2ghna6pxof" path="res://GameMain/imgs/icon.svg" id="3_3v50q"]
+
+[sub_resource type="Resource" id="Resource_c2nvm"]
+script = ExtResource("2_yok8t")
+metadata/_custom_type_script = "uid://ftrt5q3rhxmn"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c2nvm"]
+
+[node name="Bear" type="Node2D" unique_id=1515636029]
+script = ExtResource("1_w6tue")
+data = SubResource("Resource_c2nvm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=261269678]
+texture = ExtResource("3_3v50q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1134136101]
+shape = SubResource("CircleShape2D_c2nvm")

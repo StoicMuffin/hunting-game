@@ -69,7 +69,7 @@ shape = SubResource("RectangleShape2D_x2613")
 
 [node name="Animals" type="Node2D" parent="." unique_id=1953278926]
 
-[node name="Animal" parent="Animals" unique_id=791639565 instance=ExtResource("2_0eknk")]
+[node name="Bear" parent="Animals" unique_id=791639565 instance=ExtResource("2_0eknk")]
 position = Vector2(332, -63)
 script = ExtResource("3_ekylg")
 data = ExtResource("3_0eknk")

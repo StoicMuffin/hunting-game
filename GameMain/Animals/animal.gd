@@ -1,84 +1,131 @@
+
+class_name Animal
 extends CharacterBody2D
 
-signal died(animal: Node2D) # Spawner of HUD can listen to this later
+# Signals
+signal died(animal: Node2D)
 
-@export var data: AnimalData 
+# Shared exports
+@export var data: AnimalData
 
+# Shared nodes
 @onready var sprite: Sprite2D = $Sprite2D
 
-# Idle and walk durations (seconds). Each stop or walk picks a random time in range
-const IDLE_TIME_MIN = 1.0
-const IDLE_TIME_MAX = 3.0
-const WANDER_TIME_MIN = 1.0
-const WANDER_TIME_MAX = 3.0
+# Movement constants
+const IDLE_TIME_MIN: float = 1.0
+const IDLE_TIME_MAX: float = 3.0
+const WANDER_TIME_MIN: float = 1.0
+const WANDER_TIME_MAX: float = 3.0
 
-enum State {IDLE, WANDER}
+# Shared variables
+enum State { IDLE, WANDER }
 
 var state: State = State.IDLE
-var state_timer: float = 0.0 # Seconds left for each state
+var state_timer: float = 0.0
 var move_direction: Vector2 = Vector2.ZERO
-var health: int = 0
+
+var speed: float = 30.0
+var health: int = 5
 var dead: bool = false
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	if data == null:
-		push_error("Animal has no AnimalData assigned")
-		queue_free()
-		return
 
-	add_to_group("animals") # Lets other scripts find every animal
-	health = data.max_health
-	if data.texture:
+func _ready() -> void:
+	# Initialize animal properties
+	if data:
+		speed = data.move_speed
+		health = data.max_health
+
+	# Assign texture
+	if data and data.texture:
 		sprite.texture = data.texture
 
-	# Random starting delay so a group of animal doesn't move in SYNC
-	state_timer = randf_range(0.0, IDLE_TIME_MAX)
-		
-func _physics_process(delta: float) -> void:
-	# Switch between idle and wandering when the timer runs out
-	state_timer -= delta
-	if state_timer <= 0.0:
-		_pick_next_state()
-		
-	if state == State.WANDER:
-		velocity = move_direction * data.move_speed
-	else:
-		velocity = Vector2.ZERO
-	move_and_slide()
-	
-	# If animal bumps into object besides player -> bounce off it and keep walking
-	if state == State.WANDER and get_slide_collision_count() > 0:
-		var normal := get_slide_collision(0).get_normal()
-		move_direction = move_direction.bounce(normal)
-		rotation = move_direction.angle()
-		
-func _pick_next_state() -> void:
-	if state == State.WANDER:
-		state = State.IDLE
-		state_timer = randf_range(IDLE_TIME_MIN, IDLE_TIME_MAX)
-	else:
-		state = State.WANDER
-		state_timer = randf_range(WANDER_TIME_MIN, WANDER_TIME_MAX)
-		move_direction = Vector2.from_angle(randf_range(0.0, TAU)) # Random direction
-		rotation = move_direction.angle()
+	# Add to animals group
+	add_to_group("animals")
 
-func take_damage(amount: int) -> void:
+	# Random starting delay
+	state_timer = randf_range(0.0, IDLE_TIME_MAX)
+
+	_animal_ready()
+
+
+func _physics_process(delta: float) -> void:
 	if dead:
 		return
+
+	# Update state timer
+	state_timer -= delta
+
+	if state_timer <= 0.0:
+		_pick_next_state()
+
+	# Shared movement logic
+	match state:
+		State.IDLE:
+			velocity = Vector2.ZERO
+
+		State.WANDER:
+			velocity = move_direction * data.move_speed
+
+	# Move and handle collisions
+	move_and_slide()
+
+	# Flip sprite based on direction
+	if move_direction.x != 0:
+		sprite.flip_h = move_direction.x < 0
+
+	_animal_physics_process(delta)
+
+
+func _pick_next_state() -> void:
+	match state:
+		State.IDLE:
+			# Start wandering
+			state = State.WANDER
+			state_timer = randf_range(
+				WANDER_TIME_MIN,
+				WANDER_TIME_MAX
+			)
+
+			# Pick random direction
+			var angle = randf_range(0.0, TAU)
+			move_direction = Vector2.RIGHT.rotated(angle)
+
+		State.WANDER:
+			# Stop moving
+			state = State.IDLE
+			state_timer = randf_range(
+				IDLE_TIME_MIN,
+				IDLE_TIME_MAX
+			)
+
+			move_direction = Vector2.ZERO
+
+
+func take_damage(amount: int) -> void:
+	if dead or amount <= 0:
+		return
+
 	health -= amount
-	
-	# Red flash that fades back to normal
-	sprite.modulate = Color.RED
-	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.15)
-	print("Health left: ", health)
-	
+
 	if health <= 0:
 		die()
-		
+
+
 func die() -> void:
+	if dead:
+		return
+
 	dead = true
-	GameState.register_kill(data.points)
-	print("Animal Killed")
+	velocity = Vector2.ZERO
+
 	died.emit(self)
+
 	queue_free()
+	
+	
+func _animal_ready() -> void:
+	pass
+
+
+func _animal_physics_process(delta: float) -> void:
+	pass
