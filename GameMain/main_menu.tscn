@@ -18,11 +18,19 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(6.016344e-09, 0.043772116, 0.08797669, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1093023242]
-position = Vector2(569, 311)
+[node name="Background2" type="TextureRect" parent="." unique_id=294075536]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_swejp")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=458355649]
@@ -43,10 +51,10 @@ layout_mode = 2
 [node name="Sprite2D" type="Sprite2D" parent="CenterContainer/VBoxContainer" unique_id=1966542844]
 
 [node name="EnterForestButton" type="Button" parent="CenterContainer/VBoxContainer/Sprite2D" unique_id=1304121459]
-offset_left = -47.0
-offset_top = 476.0
-offset_right = 102.0
-offset_bottom = 541.0
+offset_left = -46.616028
+offset_top = 498.96802
+offset_right = 102.38397
+offset_bottom = 563.968
 text = "Enter the Forest"
 
 [node name="CenterContainer2" type="CenterContainer" parent="." unique_id=154394895]
@@ -68,10 +76,10 @@ layout_mode = 2
 position = Vector2(-2, -3)
 
 [node name="EnterItemShopButton" type="Button" parent="CenterContainer2/VBoxContainer/Sprite2D" unique_id=152079812]
-offset_left = -12.0
-offset_top = 315.0
-offset_right = 107.0
-offset_bottom = 398.0
+offset_left = -13.863998
+offset_top = 331.2
+offset_right = 105.136
+offset_bottom = 414.2
 text = "Shop"
 
 [node name="CenterContainer3" type="CenterContainer" parent="." unique_id=593716817]
@@ -100,6 +108,23 @@ offset_top = 32.000015
 offset_right = 34.632496
 offset_bottom = 63.000015
 text = "Storage"
+
+[node name="StatsBox" type="VBoxContainer" parent="." unique_id=2034027477]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BalanceLabel" type="Label" parent="StatsBox" unique_id=1152488134]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Balance: $0"
+
+[node name="HighScoreLabel" type="Label" parent="StatsBox" unique_id=499650200]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "High Score: 0"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Sprite2D/EnterForestButton" to="." method="_on_enter_forest_button_pressed"]
 [connection signal="pressed" from="CenterContainer2/VBoxContainer/Sprite2D/EnterItemShopButton" to="." method="_on_enter_item_shop_button_pressed"]

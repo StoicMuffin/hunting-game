@@ -5,10 +5,24 @@ extends CanvasLayer
 @onready var timer_label: Label = %TimerLabel
 @onready var weapon_label: Label = %WeaponLabel
 @onready var ammo_label: Label = %AmmoLabel
+@onready var loadout_row: HBoxContainer = %LoadoutRow
 
 const LOW_TIME_WARNING := 30		# TIMER turns red at or below this many seconds
+const SLOT_SIZE := Vector2(84, 84)
+const EQUIPPED_COLOR := Color(1.0, 0.55, 0.55)
 
 var player
+var slot_buttons: Array[Button] = []
+
+func _ready() -> void:
+	for i in Inventory.LOADOUT_SLOTS:
+		var slot := Button.new()
+		slot.custom_minimum_size = SLOT_SIZE
+		slot.add_theme_font_size_override("font_size", 13)
+		slot.focus_mode = Control.FOCUS_NONE
+		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		loadout_row.add_child(slot)
+		slot_buttons.append(slot)
 
 func setup(p) -> void:
 	player = p
@@ -26,7 +40,21 @@ func _on_score_changed(new_score: int) -> void:
 func _on_ammo_changed(mag: int, reserve: int) -> void:
 	weapon_label.text = player.current_weapon.display_name
 	ammo_label.text = ": %d / %d" % [mag, reserve]
-	
+	_refresh_loadout()
+
+# Updates the loadout row: weapon slots show the key to press, the equipped weapon is highlighted
+func _refresh_loadout() -> void:
+	for i in slot_buttons.size():
+		var item := Inventory.get_slot(Inventory.Bag.LOADOUT, i)
+		var text := Inventory.slot_text(item)
+		var equipped := false
+		
+		if not item.is_empty() and item["type"] == "weapon":
+			text = "[%d]\n%s" % [i+1, text]
+			equipped = player != null and player.current_weapon != null and item["id"] == player.current_weapon.id
+		
+		slot_buttons[i].text = text
+		slot_buttons[i].modulate = EQUIPPED_COLOR if equipped else Color.WHITE
 # Called every frame by hunting_game.gd. Shows the time as minutes:seconds
 func update_time(seconds_left: float) -> void:
 	var total := ceili(maxf(seconds_left, 0.0))

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_vnfws")
-display_name = "Bunny"
+animal_name = "Bunny"
 max_health = 100
+points = 100
 metadata/_custom_type_script = "uid://ftrt5q3rhxmn"

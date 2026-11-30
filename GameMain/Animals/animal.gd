@@ -117,9 +117,10 @@ func die() -> void:
 
 	dead = true
 	velocity = Vector2.ZERO
+	
+	GameState.register_kill(data.points if data else 0)
 
 	died.emit(self)
-
 	queue_free()
 	
 	

@@ -12,3 +12,5 @@ class_name WeaponData
 @export var reload_time: float = 1.5 # seconds
 @export_enum("small", "heavy") var ammo_type: String = "small"
 @export var price: int = 0
+
+@export var muzzle_point: Vector2 = Vector2.ZERO

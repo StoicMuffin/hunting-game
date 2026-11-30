@@ -1,6 +1,6 @@
 extends Node2D
 
-const ROUND_TIME := 180.0 # Seconds per hunt
+const ROUND_TIME := 60.0 # Seconds per hunt
 
 @onready var player = $Player
 @onready var hud = $HUD

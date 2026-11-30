@@ -4,9 +4,6 @@ extends Node
 var money: int = 0
 var high_score: int = 0
 
-# Weapon IDs of the weapons they own
-var owned_weapons: Array[String] = ["pistol", "sniper"]
-
 # Currently equipped weapon that player starts a hunt with
 var equipped_weapon: String = "pistol"
 
@@ -43,14 +40,14 @@ func spend_money(amount: int) -> bool:
 	return true
 ################################# Weapons / Inventory Functions
 func owns_weapon(weapon_id: String) -> bool:
-	return weapon_id in owned_weapons
+	return Inventory.has_weapon(weapon_id)
 
 func buy_weapon(weapon_id: String, price: int) -> bool:
 	if owns_weapon(weapon_id):
 		return false
 	if not spend_money(price):
 		return false
-	owned_weapons.append(weapon_id)
+	Inventory.add_item(Inventory.Bag.STORAGE, "weapon", weapon_id, 1)
 	item_purchased.emit(weapon_id)
 	return true
 	
@@ -59,6 +56,13 @@ func equip_weapon(weapon_id: String) -> bool:
 		return false
 	equipped_weapon = weapon_id
 	weapon_equipped.emit(weapon_id)
+	return true
+	
+func prepare_hunt() -> bool:
+	var first_weapon := Inventory.first_loadout_weapon()
+	if first_weapon == "":
+		return false
+	equipped_weapon = first_weapon
 	return true
 	
 ################################# Score / Round Functions
@@ -103,24 +107,20 @@ func end_round(extracted: bool, time_taken: float) -> Dictionary:
 func lost_loadout() -> void:
 	loadout_lost = true
 	print("Timer ran out: loadout lost!") #DEBUG PURPOSE
-	# TODO (Loadout/Storage): 
-	# * Delete the items that the player brought on this hunt
-	# * On successful extraction, they keep everything
+	Inventory.clear_loadout()
 	
 func get_weapon(weapon_id: String) -> WeaponData:
 	return weapon_database.get(weapon_id)
 	
 func get_ammo(ammo_type: String) -> int:
-	return ammo.get(ammo_type, 0)
+	return Inventory.get_loadout_ammo(ammo_type)
 	
 func add_ammo(ammo_type: String, amount: int) -> void:
-	ammo[ammo_type] = get_ammo(ammo_type) + amount
+	Inventory.add_loadout_ammo(ammo_type, amount)
 	
 # Removes up to 'amout' from reserve and returns how many were actually taken
 func take_ammo(ammo_type: String, amount: int) -> int:
-	var taken := mini(amount, get_ammo(ammo_type))
-	ammo[ammo_type] = get_ammo(ammo_type) - taken
-	return taken
+	return Inventory.take_loadout_ammo(ammo_type, amount)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

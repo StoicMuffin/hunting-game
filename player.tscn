@@ -3,20 +3,43 @@
 [ext_resource type="Script" uid="uid://iwftba0j6we0" path="res://player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://csc2ghna6pxof" path="res://GameMain/imgs/icon.svg" id="2_i3pqv"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
-radius = 31.06445
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1emj"]
+size = Vector2(74, 62)
 
 [node name="Player" type="CharacterBody2D" unique_id=204433494]
 collision_layer = 2
 script = ExtResource("1_onrkg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=725968857]
+position = Vector2(0.9999981, -1.000001)
+scale = Vector2(0.57373047, 0.48408204)
 texture = ExtResource("2_i3pqv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1055691125]
-shape = SubResource("CircleShape2D_onrkg")
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_g1emj")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=792069997]
 
-[node name="Muzzle" type="Marker2D" parent="." unique_id=2096819925]
-position = Vector2(40, 0)
+[node name="WeaponPivot" type="Node2D" parent="." unique_id=2108979799]
+unique_name_in_owner = true
+
+[node name="WeaponSprite" type="Sprite2D" parent="WeaponPivot" unique_id=486675772]
+unique_name_in_owner = true
+position = Vector2(49, 0)
+scale = Vector2(3, 3)
+
+[node name="Muzzle" type="Marker2D" parent="WeaponPivot" unique_id=2096819925]
+unique_name_in_owner = true
+position = Vector2(81, 0)
+
+[node name="StatusLabel" type="Label" parent="." unique_id=201722972]
+unique_name_in_owner = true
+offset_left = -42.0
+offset_top = -48.0
+offset_right = 42.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(1, 1, 0.5764706, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1

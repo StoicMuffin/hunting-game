@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dmmpk0poebovx"]
 
 [ext_resource type="Script" uid="uid://ceak6li0iudy5" path="res://GameMain/Weapons/weapon_data.gd" id="1_x1ko7"]
+[ext_resource type="Texture2D" uid="uid://dudjuhq1edjdj" path="res://GameMain/imgs/sniper.png" id="2_g1emj"]
 
 [resource]
 script = ExtResource("1_x1ko7")
+texture = ExtResource("2_g1emj")
 id = "sniper"
 display_name = "Sniper"
 damage = 80
@@ -11,6 +13,7 @@ fire_rate = 0.8
 projectile_speed = 2000.0
 max_range = 1800.0
 magazine_size = 5
-reload_time = 2.5
+reload_time = 2.0
 ammo_type = "heavy"
+muzzle_point = Vector2(30, 4)
 metadata/_custom_type_script = "uid://ceak6li0iudy5"

@@ -1,12 +1,16 @@
 extends Control
 
-var Hunting_Game := "res://GameMain/hunting_game.tscn"
+var Hunting_Game := "res://GameMain/hunt_ready.tscn"
 var Item_Shop := "res://GameMain/item_shop.tscn"
 var Storage := "res://GameMain/storage.tscn"
 
+@onready var balance_label: Label = %BalanceLabel
+@onready var high_score_label: Label = %HighScoreLabel
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	balance_label.text = "Balance: $%d" % GameState.money
+	high_score_label.text = "High Score: %d" % GameState.high_score
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

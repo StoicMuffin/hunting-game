@@ -74,6 +74,21 @@ position = Vector2(332, -63)
 script = ExtResource("3_ekylg")
 data = ExtResource("3_0eknk")
 
+[node name="Bear3" parent="Animals" unique_id=1675685518 instance=ExtResource("2_0eknk")]
+position = Vector2(172, -163)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear4" parent="Animals" unique_id=1111483976 instance=ExtResource("2_0eknk")]
+position = Vector2(-129, 294)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear2" parent="Animals" unique_id=2021766583 instance=ExtResource("2_0eknk")]
+position = Vector2(-410, -20)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
 [node name="Player" parent="." unique_id=204433494 instance=ExtResource("2_3pwls")]
 position = Vector2(60, 64)
 

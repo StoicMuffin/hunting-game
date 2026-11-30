@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c0jn1enjesmox"]
+
+[ext_resource type="Script" uid="uid://bta4hygdanlgt" path="res://GameMain/Scripts/hunt_ready.gd" id="1_4qwwn"]
+
+[node name="HuntReady" type="Control" unique_id=1335122610]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4qwwn")
+
+[node name="Background" type="ColorRect" parent="." unique_id=174508385]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.016724221, 0.029113106, 0.022851516, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=784619729]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2011860486]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=317120912]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Ready to hunt?"
+horizontal_alignment = 1
+
+[node name="LoadoutRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=610517541]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RiskLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=521707178]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 17
+text = "If the timer runs out, or you get caught by a Ranger, you lose your entire loadout!"
+horizontal_alignment = 1
+
+[node name="WarningLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1310149463]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5647059, 0, 1)
+theme_override_font_sizes/font_size = 17
+text = "Your loadout has no weapon. Visit the storage and equip one!"
+horizontal_alignment = 1
+
+[node name="ButtonRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=643725303]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="YesButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonRow" unique_id=429627104]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Yes, let's hunt."
+
+[node name="NoButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonRow" unique_id=55338850]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No, let's go back"
