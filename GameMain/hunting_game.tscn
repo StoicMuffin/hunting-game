@@ -35,10 +35,10 @@ script = ExtResource("3_evr3q")
 [node name="EndScreen" parent="." unique_id=941019162 instance=ExtResource("3_jevut")]
 
 [node name="Ground" type="ColorRect" parent="." unique_id=1731939963]
-offset_left = -1500.0
-offset_top = -1500.0
-offset_right = 1500.0
-offset_bottom = 1500.0
+offset_left = -2000.0
+offset_top = -2000.0
+offset_right = 2000.0
+offset_bottom = 2000.0
 color = Color(0.13415745, 0.09708532, 0.036746576, 1)
 
 [node name="Walls" type="Node2D" parent="." unique_id=266623733]
@@ -70,7 +70,7 @@ shape = SubResource("RectangleShape2D_x2613")
 [node name="Animals" type="Node2D" parent="." unique_id=1953278926]
 
 [node name="Bear11" parent="Animals" unique_id=1526498833 instance=ExtResource("2_0eknk")]
-position = Vector2(-518, 612)
+position = Vector2(-525, 636)
 script = ExtResource("3_ekylg")
 data = ExtResource("3_0eknk")
 
@@ -124,11 +124,36 @@ position = Vector2(-410, -20)
 script = ExtResource("3_ekylg")
 data = ExtResource("3_0eknk")
 
+[node name="Bear12" parent="Animals" unique_id=889638348 instance=ExtResource("2_0eknk")]
+position = Vector2(-584, 888)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear13" parent="Animals" unique_id=1903623211 instance=ExtResource("2_0eknk")]
+position = Vector2(597, -617)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear14" parent="Animals" unique_id=552789910 instance=ExtResource("2_0eknk")]
+position = Vector2(-356, -652)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear15" parent="Animals" unique_id=1319378255 instance=ExtResource("2_0eknk")]
+position = Vector2(801, 1085)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear16" parent="Animals" unique_id=137630041 instance=ExtResource("2_0eknk")]
+position = Vector2(1018, -196)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
 [node name="Player" parent="." unique_id=204433494 instance=ExtResource("2_3pwls")]
 position = Vector2(60, 64)
 
 [node name="ExtractionPoint" parent="." unique_id=2102717048 instance=ExtResource("9_evr3q")]
-position = Vector2(13, 528)
+position = Vector2(13, 700)
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1267158237]
 
@@ -148,5 +173,67 @@ color = Color(0.4351923, 0.43519226, 0.43519226, 1)
 [node name="Rock2" parent="Obstacles" unique_id=515733560 instance=ExtResource("3_wth6s")]
 position = Vector2(-318, 272)
 
-[node name="Rock3" parent="Obstacles" unique_id=2063428576 instance=ExtResource("3_wth6s")]
-position = Vector2(-207, -167)
+[node name="Rock2" parent="Obstacles/Rock2" unique_id=1364149046 instance=ExtResource("3_wth6s")]
+position = Vector2(-318, 272)
+
+[node name="Rock2" parent="Obstacles/Rock2/Rock2" unique_id=619695100 instance=ExtResource("3_wth6s")]
+position = Vector2(-235, -672)
+
+[node name="Rock2" parent="Obstacles/Rock2/Rock2/Rock2" unique_id=1996711484 instance=ExtResource("3_wth6s")]
+position = Vector2(771, -387)
+
+[node name="Rock2" parent="Obstacles/Rock2/Rock2/Rock2/Rock2" unique_id=1955255403 instance=ExtResource("3_wth6s")]
+position = Vector2(595, 1024)
+
+[node name="Rock2" parent="Obstacles/Rock2/Rock2/Rock2/Rock2/Rock2" unique_id=974157187 instance=ExtResource("3_wth6s")]
+position = Vector2(-175, -776)
+
+[node name="Rock2" parent="Obstacles/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2" unique_id=1426780432 instance=ExtResource("3_wth6s")]
+position = Vector2(-136, 189)
+
+[node name="Rock2" parent="Obstacles/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2" unique_id=2083754482 instance=ExtResource("3_wth6s")]
+position = Vector2(325, 186)
+
+[node name="Rock3" parent="Obstacles/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2" unique_id=2063428576 instance=ExtResource("3_wth6s")]
+position = Vector2(-716, -275)
+
+[node name="Rock2" parent="Obstacles/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2" unique_id=1753332520 instance=ExtResource("3_wth6s")]
+position = Vector2(-614, 384)
+
+[node name="Rock2" parent="Obstacles/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2" unique_id=522229799 instance=ExtResource("3_wth6s")]
+position = Vector2(520, 459)
+
+[node name="Rock2" parent="Obstacles/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2" unique_id=396686014 instance=ExtResource("3_wth6s")]
+position = Vector2(-318, 272)
+
+[node name="Rock3" parent="Obstacles/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2/Rock2" unique_id=447204021 instance=ExtResource("3_wth6s")]
+position = Vector2(-318, 272)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=954730027]
+offset_left = 1350.0
+offset_top = -1494.0
+offset_right = 1522.0
+offset_bottom = 1503.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=714505160]
+offset_left = -1524.0
+offset_top = -1500.0
+offset_right = -1352.0
+offset_bottom = 1497.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1348754179]
+offset_left = -1518.0
+offset_top = 1356.0
+offset_right = 1522.0
+offset_bottom = 1503.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect3" unique_id=1320273786]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -2864.0
+offset_right = 3038.0
+offset_bottom = -2723.0
+color = Color(0, 0, 0, 1)

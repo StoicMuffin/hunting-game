@@ -13,7 +13,9 @@ var ammo: Dictionary = {"small": 60, "heavy": 10}
 # Table for weapon IDs that point to .tres resource
 var weapon_database: Dictionary = {
 	"pistol": preload("res://GameMain/Weapons/pistol.tres"),
-	"sniper": preload("res://GameMain/Weapons/sniper.tres")
+	"ruby_pistol": preload("res://GameMain/Weapons/ruby_pistol.tres"),
+	"sniper": preload("res://GameMain/Weapons/sniper.tres"),
+	"ruby_sniper": preload("res://GameMain/Weapons/ruby_sniper.tres")
 }
 
 # Table for powerups that point to .tres resource
@@ -51,14 +53,15 @@ func spend_money(amount: int) -> bool:
 func owns_weapon(weapon_id: String) -> bool:
 	return Inventory.has_weapon(weapon_id)
 
-func buy_weapon(weapon_id: String, price: int) -> bool:
-	if owns_weapon(weapon_id):
-		return false
-	if not spend_money(price):
-		return false
-	Inventory.add_item(Inventory.Bag.STORAGE, "weapon", weapon_id, 1)
-	item_purchased.emit(weapon_id)
-	return true
+func buy_item(type: String, id: String, count: int, price: int) -> String:
+	if money < price:
+		return "Not enough money."
+	if not Inventory.can_add(Inventory.Bag.STORAGE, type, id, count):
+		return "Not enough room in storage."
+	spend_money(price)
+	Inventory.add_item(Inventory.Bag.STORAGE, type, id, count)
+	item_purchased.emit(id)
+	return ""
 	
 func equip_weapon(weapon_id: String) -> bool:
 	if not owns_weapon(weapon_id):

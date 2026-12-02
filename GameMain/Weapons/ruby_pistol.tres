@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ddqxjg7jixvc8"]
+
+[ext_resource type="Script" uid="uid://ceak6li0iudy5" path="res://GameMain/Weapons/weapon_data.gd" id="1_snk20"]
+[ext_resource type="Texture2D" uid="uid://wsrycxri3kaa" path="res://GameMain/imgs/RubyPistol.png" id="2_snk20"]
+
+[resource]
+script = ExtResource("1_snk20")
+texture = ExtResource("2_snk20")
+id = "ruby_pistol"
+display_name = "Pistol [Ruby Edition]"
+damage = 33
+fire_rate = 3.5
+projectile_speed = 1250.0
+max_range = 700.0
+magazine_size = 18
+reload_time = 0.8
+price = 1000
+muzzle_point = Vector2(11, 3)
+metadata/_custom_type_script = "uid://ceak6li0iudy5"

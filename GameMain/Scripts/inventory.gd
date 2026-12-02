@@ -19,20 +19,20 @@ var loadout: Array[Dictionary] = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Starting items (matches the storage mockup)
-	#add_item(Bag.STORAGE, "weapon", "pistol", 1)
-	#add_item(Bag.STORAGE, "weapon", "sniper", 1)
-	#add_item(Bag.STORAGE, "ammo", "small", 100)
-	#add_item(Bag.STORAGE, "ammo", "heavy", 25)
-	#add_item(Bag.STORAGE, "powerup", "energy_drink", 2)
-	#add_item(Bag.STORAGE, "powerup", "hashbrown", 3)
+	add_item(Bag.STORAGE, "weapon", "pistol", 1)
+	add_item(Bag.STORAGE, "weapon", "sniper", 1)
+	add_item(Bag.STORAGE, "ammo", "small", 100)
+	add_item(Bag.STORAGE, "ammo", "heavy", 25)
+	#add_item(Bag.STORAGE, "powerup", "energy_drink", 1)
+	#add_item(Bag.STORAGE, "powerup", "hashbrown", 1)
 	
 	# DEV PURPOSE OF TESTINGTING hunting_game.tcsn
-	add_item(Bag.LOADOUT, "weapon", "pistol", 1)
-	add_item(Bag.LOADOUT, "weapon", "sniper", 1)
-	add_item(Bag.LOADOUT, "ammo", "small", 100)
-	add_item(Bag.LOADOUT, "ammo", "heavy", 50)
-	add_item(Bag.LOADOUT, "powerup", "energy_drink", 2)
-	add_item(Bag.LOADOUT, "powerup", "hashbrown", 3)
+	#add_item(Bag.LOADOUT, "weapon", "pistol", 1)
+	#add_item(Bag.LOADOUT, "weapon", "sniper", 1)
+	#add_item(Bag.LOADOUT, "ammo", "small", 100)
+	#add_item(Bag.LOADOUT, "ammo", "heavy", 25)
+	#add_item(Bag.LOADOUT, "powerup", "energy_drink", 2)
+	#add_item(Bag.LOADOUT, "powerup", "hashbrown", 3)
 	
 # =================== BASIC HELPERS =================== #
 func _list(bag: int) -> Array[Dictionary]:
@@ -75,6 +75,14 @@ func get_slot(bag: int, index: int) -> Dictionary:
 	return list[index].duplicate()
 	
 # =================== ADDING / COUNTING / MOVING =================== #
+# This function is true if "count" items can fit within the bag
+func can_add(bag: int, type: String, id: String, count: int) -> bool:
+	var limit := stack_limit(type)
+	var room := free_slots(bag) * limit
+	for slot in _list(bag):
+		if slot["type"] == type and slot["id"] == id:
+			room += limit - int(slot["count"])
+	return room >= count
 
 # Adds items to a bag
 func add_item(bag: int, type: String, id: String, count: int) -> int:
@@ -205,7 +213,7 @@ func slot_text(item: Dictionary) -> String:
 	if item.is_empty():
 		return ""
 	if item["type"] == "ammo" or item["type"] == "powerup":
-		return "%s\n%d" % [item_name(item), int(item["count"])]
+		return "%s\nx%d" % [item_name(item), int(item["count"])]
 	return item_name(item)
 	
 # shows name of the weapon that uses an ammo type

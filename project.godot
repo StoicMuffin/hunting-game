@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Hunting Game"
-run/main_scene="uid://dplhnrfcot60j"
+run/main_scene="uid://iddvmmg1w2mr"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://GameMain/imgs/icon.svg"
 

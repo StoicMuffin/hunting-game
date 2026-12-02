@@ -86,4 +86,4 @@ func _process(_delta: float) -> void:
 		var data := GameState.get_powerup(id)
 		if data:
 			lines.append("%s: %ds" % [data.display_name, ceili(Powerups.active_powerups[id])])
-		effects_label.text = "\n".join(lines)
+	effects_label.text = "\n".join(lines)

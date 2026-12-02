@@ -12,7 +12,7 @@ const PROJECTILE := preload("res://projectile.tscn")
 @onready var muzzle: Marker2D = $WeaponPivot/Muzzle
 @onready var status_label: Label = $StatusLabel			# Shows "Reloading..." or "Swapping..."
 
-const SPEED = 300.0	# Movement speed of player
+const SPEED = 250.0	# Movement speed of player
 const SWAP_TIME = 2	# Seconds it takes for player to swap from one weapon to another
 
 var current_weapon: WeaponData			# The weapon that the player is currently holding
@@ -215,5 +215,5 @@ func reload() -> void:
 func _emit_ammo() -> void:
 	var reserve := GameState.get_ammo(current_weapon.ammo_type)
 	ammo_changed.emit(mag, reserve)
-	print(current_weapon.display_name, ": ", mag, " / ", reserve) #THIS CAUSES LAG ONLY USE WHEN DEBUGGING
+#	print(current_weapon.display_name, ": ", mag, " / ", reserve) #THIS CAUSES LAG ONLY USE WHEN DEBUGGING
 	

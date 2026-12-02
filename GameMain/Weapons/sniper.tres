@@ -15,5 +15,6 @@ max_range = 1800.0
 magazine_size = 5
 reload_time = 2.0
 ammo_type = "heavy"
+price = 300
 muzzle_point = Vector2(30, 4)
 metadata/_custom_type_script = "uid://ceak6li0iudy5"

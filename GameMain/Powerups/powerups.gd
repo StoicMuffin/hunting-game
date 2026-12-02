@@ -29,8 +29,8 @@ func _process(delta: float) -> void:
 		if active_powerups[id] <= 0.0:
 			active_powerups.erase(id)
 			expired = true
-		if expired:
-			state_changed.emit()
+	if expired:
+		state_changed.emit()
 
 # Changes how long actions take to complete (1.0x = normal speed)
 func action_time_multiplier() -> float:

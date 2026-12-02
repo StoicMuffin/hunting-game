@@ -12,10 +12,10 @@ signal died(animal: Node2D)
 @onready var sprite: Sprite2D = $Sprite2D
 
 # Movement constants
-const IDLE_TIME_MIN: float = 1.0
-const IDLE_TIME_MAX: float = 3.0
+const IDLE_TIME_MIN: float = 0.5
+const IDLE_TIME_MAX: float = 1
 const WANDER_TIME_MIN: float = 1.0
-const WANDER_TIME_MAX: float = 3.0
+const WANDER_TIME_MAX: float = 4.0
 
 # Shared variables
 enum State { IDLE, WANDER }
