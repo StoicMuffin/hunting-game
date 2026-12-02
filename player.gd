@@ -114,6 +114,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			var item := Inventory.get_slot(Inventory.Bag.LOADOUT, slot_index)
 			if not item.is_empty() and item["type"] == "weapon":
 				_try_swap(item["id"])
+			elif not item.is_empty() and item["type"] == "powerup":
+				_use_powerup(slot_index, item["id"])
 
 # Try swapping to new weapon
 func _try_swap(weapon_id: String) -> void:
@@ -131,12 +133,20 @@ func _try_swap(weapon_id: String) -> void:
 	_set_status("Swapping...")
 	
 	# Wait for swap delay
-	await get_tree().create_timer(SWAP_TIME).timeout
+	await get_tree().create_timer(SWAP_TIME * Powerups.action_time_multiplier()).timeout
 	
 	GameState.equip_weapon(weapon_id)	# Change the current weapon equiped in Game State
 	equip(weapon_id)					# Put in the player's control
 	swapping = false
 	_set_status("")
+	
+# Use one powerup from the loadout slot
+func _use_powerup(slot_index: int, powerup_id: String) -> void:
+	var data := GameState.get_powerup(powerup_id)
+	if data == null:
+		return
+	if Inventory.use_loadout_item(slot_index):
+		Powerups.activate(data)
 
 # Equip a new weapon. Used at start of a hunt and at the end of a swap
 func equip(weapon_id: String) -> void:
@@ -163,7 +173,7 @@ func shoot() -> void:
 		return
 	
 	mag -= 1
-	cooldown = 1.0 / current_weapon.fire_rate # If fire rate = 3 -> 0.33 seconds before shots
+	cooldown = (1.0 / current_weapon.fire_rate) * Powerups.action_time_multiplier() # If fire rate = 3 -> 0.33 seconds before shots
 	
 	# Create a bullet and copy the weapon's stats onto it
 	var p := PROJECTILE.instantiate()
@@ -187,7 +197,7 @@ func reload() -> void:
 	reloading = true
 	_set_status("Reloading...")
 	var reloading_weapon := current_weapon
-	await get_tree().create_timer(current_weapon.reload_time).timeout
+	await get_tree().create_timer(current_weapon.reload_time * Powerups.action_time_multiplier()).timeout
 	
 	# If a swap occurs while reloading, the reload is canceled
 	if current_weapon != reloading_weapon:

@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="AnimalData" format=3 uid="uid://d0bfdjdv0whsj"]
 
 [ext_resource type="Script" uid="uid://ftrt5q3rhxmn" path="res://GameMain/Animals/animal_data.gd" id="1_vnfws"]
+[ext_resource type="Texture2D" uid="uid://c8na5fivey33q" path="res://GameMain/imgs/Bunny.png" id="2_f2jdt"]
 
 [resource]
 script = ExtResource("1_vnfws")
+texture = ExtResource("2_f2jdt")
 animal_name = "Bunny"
 max_health = 100
 points = 100

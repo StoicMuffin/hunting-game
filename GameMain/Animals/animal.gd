@@ -106,6 +106,9 @@ func take_damage(amount: int) -> void:
 		return
 
 	health -= amount
+	
+	sprite.modulate = Color.RED
+	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.15)
 
 	if health <= 0:
 		die()

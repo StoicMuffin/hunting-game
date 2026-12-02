@@ -13,5 +13,5 @@ fire_rate = 3.0
 projectile_speed = 1000.0
 magazine_size = 12
 reload_time = 1.2
-muzzle_point = Vector2(11, 2)
+muzzle_point = Vector2(11, 3)
 metadata/_custom_type_script = "uid://ceak6li0iudy5"

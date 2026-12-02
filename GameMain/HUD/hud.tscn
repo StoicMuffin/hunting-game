@@ -43,6 +43,10 @@ horizontal_alignment = 2
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="EffectsLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1249937437]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="BottomBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1327435842]
 layout_mode = 2
 

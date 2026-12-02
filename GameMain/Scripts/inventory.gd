@@ -8,6 +8,7 @@ enum Bag {STORAGE, LOADOUT}
 const STORAGE_SLOTS := 15
 const LOADOUT_SLOTS := 8
 const AMMO_STACK_SIZE := 100
+const POWERUP_STACK_SIZE := 5
 
 # Names shown in the UI
 const AMMO_NAMES := {"small": "Light Ammo", "heavy": "Heavy Ammo"}
@@ -19,15 +20,19 @@ var loadout: Array[Dictionary] = []
 func _ready() -> void:
 	# Starting items (matches the storage mockup)
 	#add_item(Bag.STORAGE, "weapon", "pistol", 1)
-	add_item(Bag.STORAGE, "weapon", "sniper", 1)
+	#add_item(Bag.STORAGE, "weapon", "sniper", 1)
 	#add_item(Bag.STORAGE, "ammo", "small", 100)
-	add_item(Bag.STORAGE, "ammo", "heavy", 25)
+	#add_item(Bag.STORAGE, "ammo", "heavy", 25)
+	#add_item(Bag.STORAGE, "powerup", "energy_drink", 2)
+	#add_item(Bag.STORAGE, "powerup", "hashbrown", 3)
 	
 	# DEV PURPOSE OF TESTINGTING hunting_game.tcsn
 	add_item(Bag.LOADOUT, "weapon", "pistol", 1)
-	#add_item(Bag.LOADOUT, "weapon", "sniper", 1)
+	add_item(Bag.LOADOUT, "weapon", "sniper", 1)
 	add_item(Bag.LOADOUT, "ammo", "small", 100)
-	#add_item(Bag.LOADOUT, "ammo", "heavy", 50)
+	add_item(Bag.LOADOUT, "ammo", "heavy", 50)
+	add_item(Bag.LOADOUT, "powerup", "energy_drink", 2)
+	add_item(Bag.LOADOUT, "powerup", "hashbrown", 3)
 	
 # =================== BASIC HELPERS =================== #
 func _list(bag: int) -> Array[Dictionary]:
@@ -53,12 +58,19 @@ func bag_name(bag: int) -> String:
 	
 # How many of an item fits into one slot
 func stack_limit(type: String) -> int:
-	return AMMO_STACK_SIZE if type == "ammo" else 1
+	match type:
+		"ammo":
+			return AMMO_STACK_SIZE
+		"powerup":
+			return POWERUP_STACK_SIZE
+	return 1
 
 # Returns a copy of the stack in a slot, or an empty Dictionary if the slot is empty
 func get_slot(bag: int, index: int) -> Dictionary:
 	var list := _list(bag)
 	if index < 0  or index >= list.size():
+		return {}
+	if int(list[index]["count"]) <= 0:
 		return {}
 	return list[index].duplicate()
 	
@@ -183,13 +195,16 @@ func item_name(item: Dictionary) -> String:
 			return w.display_name if w else item["id"]
 		"ammo":
 			return ammo_name(item["id"])
+		"powerup":
+			var p := GameState.get_powerup(item["id"])
+			return p.display_name if p else item["id"]
 	return item["id"]
 	
 # Text shown on a slot button: the name, plus "x100" for ammo
 func slot_text(item: Dictionary) -> String:
 	if item.is_empty():
 		return ""
-	if item["type"] == "ammo":
+	if item["type"] == "ammo" or item["type"] == "powerup":
 		return "%s\n%d" % [item_name(item), int(item["count"])]
 	return item_name(item)
 	
@@ -201,6 +216,16 @@ func weapons_using_ammo(ammo_type: String) -> String:
 		if w.ammo_type == ammo_type:
 			names.append(w.display_name)
 	return ", ".join(names) if names.size() > 0 else "nothing yet"
+	
+# Uses up one item from LOADOUT slot (powerup for now)
+func use_loadout_item(index: int) -> bool:
+	if index < 0 or index >= loadout.size():
+		return false
+	if int(loadout[index]["count"]) <= 0:
+		return false
+	loadout[index]["count"] = int(loadout[index]["count"]) - 1
+	_changed(Bag.LOADOUT)
+	return true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

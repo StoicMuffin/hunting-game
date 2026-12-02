@@ -89,6 +89,8 @@ func _update_info_panel() -> void:
 			_show_weapon_info(item)
 		"ammo":
 			_show_ammo_info(item)
+		"powerup":
+			_show_powerup_info(item)
 		_:
 			item_info_label.text = ""
 			
@@ -112,6 +114,16 @@ func _show_ammo_info(item: Dictionary) -> void:
 	
 	item_info_label.text = "%d / %d rounds in this slot\n\nUsed by %s" % [
 		int(item["count"]), Inventory.AMMO_STACK_SIZE, Inventory.weapons_using_ammo(item["id"])
+	]
+	
+func _show_powerup_info(item: Dictionary) -> void:
+	var p := GameState.get_powerup(item["id"])
+	if p == null:
+		item_info_label.text = "No data found for this powerup"
+		return
+	item_icon.texture = p.icon
+	item_info_label.text = "%s\n\nDuration: %d sec\n%d / %d in this slot\nPrice: $%d" % [
+		p.description, int(p.duration), int(item["count"]), Inventory.POWERUP_STACK_SIZE, p.price
 	]
 	
 # =================== PLAYER INPUT =================== #

@@ -16,6 +16,12 @@ var weapon_database: Dictionary = {
 	"sniper": preload("res://GameMain/Weapons/sniper.tres")
 }
 
+# Table for powerups that point to .tres resource
+var powerup_database: Dictionary = {
+	"energy_drink": preload("res://GameMain/Powerups/energy_drink.tres"),
+	"hashbrown": preload("res://GameMain/Powerups/hashbrown.tres")
+}
+
 # Data that is tracked each round
 var current_score: int = 0
 var kills: int = 0
@@ -26,6 +32,9 @@ signal weapon_equipped(weapon_id: String)
 signal item_purchased(item_id: String)
 signal score_changed(new_score: int)
 
+
+func get_powerup(powerup_id: String) -> PowerupData:
+	return powerup_database.get(powerup_id)
 
 ################################# FUNCTIONS RELATED TO MONEY
 func add_money(amount: int) -> void:
@@ -67,13 +76,15 @@ func prepare_hunt() -> bool:
 	
 ################################# Score / Round Functions
 func start_round() -> void:
+	Powerups.clear()
 	current_score = 0
 	kills = 0
 	loadout_lost = false
 	score_changed.emit(current_score)
 	
 func add_score(points: int) -> void:
-	current_score = current_score + points
+	var boosted := roundi(points * Powerups.score_multipler())
+	current_score = current_score + boosted
 	score_changed.emit(current_score)
 	
 func register_kill(points: int) -> void:
@@ -81,6 +92,7 @@ func register_kill(points: int) -> void:
 	add_score(points)
 	
 func end_round(extracted: bool, time_taken: float) -> Dictionary:
+	Powerups.clear()
 	var earnings := 0
 	var new_high_score := false
 	

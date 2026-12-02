@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PowerupData" format=3 uid="uid://dqayeo1gpapyp"]
+
+[ext_resource type="Script" uid="uid://nlp5wrlyhoia" path="res://GameMain/Powerups/powerup_data.gd" id="1_0rtg6"]
+[ext_resource type="Texture2D" uid="uid://eo0fl53g5hs5" path="res://GameMain/imgs/HashBrown.png" id="1_kuv3q"]
+
+[resource]
+script = ExtResource("1_0rtg6")
+id = "hashbrown"
+display_name = "Hashbrown"
+description = "Reloading, swapping, and the delay between shots take half the time."
+icon = ExtResource("1_kuv3q")
+price = 10
+duration = 15.0
+score_multiplier = 1.5
+metadata/_custom_type_script = "uid://nlp5wrlyhoia"

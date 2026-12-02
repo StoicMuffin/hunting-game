@@ -19,6 +19,7 @@ config/icon="res://GameMain/imgs/icon.svg"
 
 GameState="*uid://2d62fl6qhl4"
 Inventory="*uid://cm48ch6rvqrdy"
+Powerups="*uid://ck5mgohvb07f0"
 
 [display]
 

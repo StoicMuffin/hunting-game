@@ -69,6 +69,41 @@ shape = SubResource("RectangleShape2D_x2613")
 
 [node name="Animals" type="Node2D" parent="." unique_id=1953278926]
 
+[node name="Bear11" parent="Animals" unique_id=1526498833 instance=ExtResource("2_0eknk")]
+position = Vector2(-518, 612)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear8" parent="Animals" unique_id=198406489 instance=ExtResource("2_0eknk")]
+position = Vector2(467, -344)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear6" parent="Animals" unique_id=343801019 instance=ExtResource("2_0eknk")]
+position = Vector2(733, -10)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear9" parent="Animals" unique_id=2125083311 instance=ExtResource("2_0eknk")]
+position = Vector2(-641, -307)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear7" parent="Animals" unique_id=708915158 instance=ExtResource("2_0eknk")]
+position = Vector2(-702, 241)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear10" parent="Animals" unique_id=17178519 instance=ExtResource("2_0eknk")]
+position = Vector2(-54, 878)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
+[node name="Bear5" parent="Animals" unique_id=1029006378 instance=ExtResource("2_0eknk")]
+position = Vector2(347, 607)
+script = ExtResource("3_ekylg")
+data = ExtResource("3_0eknk")
+
 [node name="Bear" parent="Animals" unique_id=791639565 instance=ExtResource("2_0eknk")]
 position = Vector2(332, -63)
 script = ExtResource("3_ekylg")

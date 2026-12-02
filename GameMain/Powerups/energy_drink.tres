@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PowerupData" format=3 uid="uid://b1mn3ev7fo48e"]
+
+[ext_resource type="Script" uid="uid://nlp5wrlyhoia" path="res://GameMain/Powerups/powerup_data.gd" id="1_0np6a"]
+[ext_resource type="Texture2D" uid="uid://dptwfnw1vrxjw" path="res://GameMain/imgs/EnergyDrink.png" id="1_yrqbb"]
+
+[resource]
+script = ExtResource("1_0np6a")
+id = "energy_drink"
+display_name = "Energy Drink"
+description = "Points earned are multiplied by 1.5x."
+icon = ExtResource("1_yrqbb")
+price = 5
+action_time_multiplier = 0.5
+metadata/_custom_type_script = "uid://nlp5wrlyhoia"
