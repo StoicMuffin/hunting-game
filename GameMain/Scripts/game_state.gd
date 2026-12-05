@@ -1,5 +1,7 @@
 extends Node
 
+
+
 # Persistent data that is kept between hunts
 var money: int = 0
 var high_score: int = 0

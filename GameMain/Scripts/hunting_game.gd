@@ -1,6 +1,8 @@
 extends Node2D
 
-const ROUND_TIME := 60.0 # Seconds per hunt
+const ROUND_TIME := 10.0 # Seconds per hunt
+const RANGER = preload("res://GameMain/Rangers/ranger.tscn")
+
 
 @onready var player = $Player
 @onready var hud = $HUD
@@ -27,17 +29,30 @@ func _process(delta: float) -> void:
 	
 	# If player ran out of time
 	if time_left <= 0.0:
-		_finish_round(false) 
+		time_left = 0.0
+		spawn_ranger()
 		
+func spawn_ranger() -> void:
+	var ranger = RANGER.instantiate()
+	get_tree().current_scene.add_child(ranger)
+
+	
 func _on_extracted() -> void:
 	_finish_round(true)
 	
+
+var ranger_collided: bool = false
+
 func _finish_round(extracted: bool) -> void:
 	if round_over:
 		return
-	
-	round_over = true
-	
-	var time_taken := ROUND_TIME - maxf(time_left, 0.0)
-	var results := GameState.end_round(extracted, time_taken)	# Pays out and builds the stats
-	end_screen.show_results(results) # Shows the screen and pauses the game
+		
+	if ranger_collided:
+		round_over = true
+
+		var time_taken := ROUND_TIME - maxf(time_left, 0.0)
+		var results := GameState.end_round(false, time_taken)
+
+		end_screen.show_results(results)
+	else:
+		return

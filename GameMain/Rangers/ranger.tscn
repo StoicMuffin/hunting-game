@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://coovw2ll2wxta"]
+
+[ext_resource type="Script" uid="uid://bg3pdee8wwxdg" path="res://GameMain/Rangers/ranger.gd" id="1_87imc"]
+[ext_resource type="Texture2D" uid="uid://csc2ghna6pxof" path="res://GameMain/imgs/icon.svg" id="2_vmhwn"]
+
+[node name="Ranger" type="Node2D" unique_id=1416040021]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=600471750]
+script = ExtResource("1_87imc")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=495989965]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_vmhwn")
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D" unique_id=366045906]

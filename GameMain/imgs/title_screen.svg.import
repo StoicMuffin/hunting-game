@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://u3veoi83xpr6"
-path="res://.godot/imported/title_screen.svg-9a8098e6eb03fc4011a1dc3438fbda98.ctex"
+uid="uid://p5kwarjmtbhv"
+path="res://.godot/imported/title_screen.svg-28f36c42655253d6902d4dda65a07b76.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://GameMain/imgs/title_screen.svg"
-dest_files=["res://.godot/imported/title_screen.svg-9a8098e6eb03fc4011a1dc3438fbda98.ctex"]
+source_file="res://GameMain/Rangers/title_screen.svg"
+dest_files=["res://.godot/imported/title_screen.svg-28f36c42655253d6902d4dda65a07b76.ctex"]
 
 [params]
 
